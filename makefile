@@ -24,7 +24,19 @@ sync:
 	@echo "🔄 Syncing dependencies..."
 	uv sync --all-extras
 
-# Clean build artifacts
+# Rebuild the environment
+sync:
+	@echo "🔄 Update lock file..."
+	uv lock
+
+lock:
+	@echo "🔄 Updating lock..."
+	uv lock
+
 clean:
-	@echo "🧹 Cleaning up..."
+	@echo "🧹 Cleaning build artifacts..."
 	rm -rf dist build *.egg-info __pycache__ .pytest_cache .ruff_cache
+
+activate:
+	@echo "🐍 Activating virtual environment..."
+	@source .venv/bin/activate && exec $$SHELL
